@@ -16,7 +16,7 @@ OmarchyTV is the front page. Its dock is three tiles: Netflix, Spotify, and Prim
 
 Exit, from a show or from live TV, comes back to that dock. The OmarchyTV process was already running. The remote's Samsung TV Plus button opens Samsung's guide, and the same path brings the dock back. The volume rocker changes the volume and leaves you in the show. On the dock it changes the volume and the page stays still.
 
-A few things are still the stock TV. The physical Home button, pressed inside Netflix, does not open the dock. The Source button does not open OmarchyTV's second page. Power-on can still open the live picture before the dock. That picture is the panel, so it stays installed. When OmarchyTV is the page on screen, its boot sequence plays from the start. If OmarchyTV crashes, nothing starts it again. Those rows are marked open in [Where the work stands](#where-the-work-stands).
+A few things are still the stock TV. The physical Home button, pressed inside Netflix, does not open the dock. The remote Input button opens the TV and HDMI page, with HDMI 1 highlighted when that port is present. Power-on can still open the live picture before the dock. That picture is the panel, so it stays installed. When OmarchyTV is the page on screen, its boot sequence plays from the start. If OmarchyTV crashes, nothing starts it again. Those rows are marked open in [Where the work stands](#where-the-work-stands).
 
 ## On this page
 
@@ -90,7 +90,7 @@ Someone with this same model can follow this repository and reach the result thi
 | The Samsung TV Plus button returns to OmarchyTV | The button opens `org.tizen.epg` and leaves it there. The same hook raises once for that guide, then waits until the visit ends. Power-on, power-off, and the Exit picture path are unchanged. A guide visit that continues into the picture does not launch a second time. |
 | The dock uses the upstream OmarchyTV tiles for Netflix, Spotify, and Prime Video | The Tizen build was replacing those tiles with Samsung store icons. The dock is the three upstream wordmark tiles, in that order. Disney+, Plex, YouTube, and the other upstream tiles stay in the source list and are not on this dock. |
 | Home from Netflix opens the OmarchyTV dock | Open. The physical Home key is Linux code 63 and the platform consumes it. The change is a root edit of `module.keyrouter.cfg` while someone is at the TV. |
-| Source opens OmarchyTV page 2 | Open. Page 2 is workspace index 1, the TV and HDMI page. The remote Source key is not mapped. The Inputs icon inside the app already switches to that workspace. |
+| Source opens OmarchyTV page 2 | The remote Input button is the Source key. It opens workspace index 1, the TV and HDMI page, and highlights HDMI 1 when that port is in the list. OK shows that HDMI picture in OmarchyTV. The live-TV app is not opened, because opening it tunes Samsung TV Plus over the port. Back or Exit leaves the picture. |
 | Bluetooth, Internet, network and Wi-Fi, and Volume on the top right | Met on this set, and in `patches/omarchytv-un43.patch`. The four screens are `org.tizen.btaudiolist`, `com.samsung.tv.knox-browser` (the app labeled Internet), `org.tizen.NetworkSetting-Tizen` (network and Wi-Fi), and `org.tizen.volume-setting`. |
 | A crash relaunches OmarchyTV at most twice, then leaves the picture up | Open. No watcher does that. |
 
