@@ -39,7 +39,7 @@ setsid sh -c '. /home/owner/share/tmp/sdk_tools/omarchy-exit-hook.sh' \
 
 `patches/omarchytv-un43.patch` is the difference between the published `v2.14.0-beta` widget and the package installed on this TV. Apply it to an unpacked copy of that exact file. The patch keeps `required_version` at `2.3` and the same public privileges.
 
-It does seven things:
+It does eight things:
 
 - The top-right cluster opens this set's own screens. Bluetooth is `org.tizen.btaudiolist`. Internet is `com.samsung.tv.knox-browser`, the package this TV labels Internet. Network is `org.tizen.NetworkSetting-Tizen`, the network and Wi-Fi screen. Volume is `org.tizen.volume-setting`. Upstream sent that cluster to `com.palm.app.settings`.
 - The dock is Netflix, Spotify, and Prime Video, using the upstream wordmark tiles (the gradient and the name). The Tizen shim used to replace that list with every installed app and Samsung's store PNG. Those store icons are not used. The other upstream tiles stay in `DEFAULT_APPS` and are not placed on this dock.
@@ -48,6 +48,7 @@ It does seven things:
 - `tizen:category` is `http://tizen.org/category/tv`. The Apps grid on this set still does not list the widget.
 - The boot sequence waits until the page is visible. A power-on can load the page while the panel is still on the Samsung logo. Time spent hidden does not advance the script, and the power key does not skip it until the tube has opened.
 - A theme picked on the TV is posted to the paired PC at `/v1/theme/set` with no Grok ask code. Saying “change my theme to nord” in the companion applies it on the TV and sends that same request. It does not open the TV browser. The companion agent “Grok on grok.com” is the choice that opens the browser. A PC bridge that still requires the ask code on `/v1/theme/set` will refuse the change. Themes that exist only in the widget stay on the TV.
+- The remote Input button is the Source key. The widget registers it and opens workspace 1, the TV and HDMI page, with HDMI 1 highlighted when that port is listed. OK shows that HDMI picture in OmarchyTV with `tvwindow.show`. Launching `org.tizen.tv-viewer`, or hiding OmarchyTV so that app comes forward, restores Samsung TV Plus and drops the port. Back or Exit hides the picture and returns to the page.
 
 Another UN43TU7000 uses its own DUID. The certificate that signed this set is not in the repository.
 
@@ -65,4 +66,4 @@ patch -p1 < /path/to/omarchy-tv-samsung/patches/omarchytv-un43.patch
 
 Do not raise `required_version`. Do not sign with an Android keystore. Do not sideload the unsigned file. Do not commit the certificate, the password, `device-profile.xml`, or the built widget. `build/` is gitignored for that reason.
 
-The physical Home key and the remote Source key are outside this patch. Home still needs `module.keyrouter.cfg`. Source is still unmapped. Nothing in this repository relaunches OmarchyTV after a crash. A crash policy of at most two relaunches, then the normal picture, is still open.
+The physical Home key is outside this patch. Home still needs `module.keyrouter.cfg`. The remote Source key is mapped in the widget. Nothing in this repository relaunches OmarchyTV after a crash. A crash policy of at most two relaunches, then the normal picture, is still open.
